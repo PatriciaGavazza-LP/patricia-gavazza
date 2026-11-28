@@ -6,6 +6,7 @@ import { Situations, Manifesto, TherapyJourney, Methodology } from '../component
 import { About } from '../components/ProfileSections';
 import { FAQ } from '../components/FAQ';
 import { Contact } from '../components/Layout';
+import { HOME_SEO, HOME_JSON_LD } from '../data/seo';
 
 export const Home = () => {
   useEffect(() => {
@@ -19,35 +20,30 @@ export const Home = () => {
     }
   }, []);
 
-  // Schema Markup for LocalBusiness/Organization
-  const schemaMarkup = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Patrícia Gavazza | Psicóloga Clínica",
-    "image": "https://www.patriciagavazzapsicologa.com.br/imagem-home1.PNG",
-    "url": "https://www.patriciagavazzapsicologa.com.br/",
-    "telephone": "+5521997089664",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rio de Janeiro",
-      "addressRegion": "RJ",
-      "addressCountry": "BR"
-    },
-    "description": "Psicóloga Clínica oferecendo psicoterapia online e presencial. Abordagem focada em autoconhecimento, autonomia e sentido existencial.",
-    "sameAs": []
-  };
-
   return (
     <>
       <Helmet>
-        <title>Patrícia Gavazza | Psicóloga Clínica - Terapia e Autonomia</title>
-        <meta name="description" content="Descubra como deixar de ser refém das próprias emoções. Agende sua terapia online com Patrícia Gavazza, Psicóloga Clínica no Rio de Janeiro." />
-        <link rel="canonical" href="https://www.patriciagavazzapsicologa.com.br/" />
+        <title>{HOME_SEO.title}</title>
+        <meta name="description" content={HOME_SEO.description} />
+        <link rel="canonical" href={HOME_SEO.canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:title" content={HOME_SEO.ogTitle} />
+        <meta property="og:description" content={HOME_SEO.ogDescription} />
+        <meta property="og:url" content={HOME_SEO.canonical} />
+        <meta property="og:image" content={HOME_SEO.ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={HOME_SEO.ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={HOME_SEO.ogTitle} />
+        <meta name="twitter:description" content={HOME_SEO.ogDescription} />
+        <meta name="twitter:image" content={HOME_SEO.ogImage} />
         <script type="application/ld+json">
-          {JSON.stringify(schemaMarkup)}
+          {JSON.stringify(HOME_JSON_LD)}
         </script>
       </Helmet>
-      <main>
+      <main id="conteudo-principal">
         <Hero />
         <Situations />
         <Manifesto />

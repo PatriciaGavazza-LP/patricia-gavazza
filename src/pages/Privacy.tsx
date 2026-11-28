@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { FadeIn } from '../components/Shared';
 import { Shield, Lock, FileText, UserCheck, Video, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PRIVACY_SEO } from '../data/seo';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 export const Privacy = () => {
   useEffect(() => {
@@ -45,89 +47,103 @@ export const Privacy = () => {
   return (
     <>
       <Helmet>
-        <title>Política de Privacidade e Termos de Uso | Patrícia Gavazza</title>
-        <meta name="description" content="Leia nossa política de privacidade e entenda como seus dados e o sigilo das suas sessões de terapia online são protegidos rigorosamente." />
-        <link rel="canonical" href="https://www.patriciagavazzapsicologa.com.br/privacidade" />
+        <title>{PRIVACY_SEO.title}</title>
+        <meta name="description" content={PRIVACY_SEO.description} />
+        <link rel="canonical" href={PRIVACY_SEO.canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:title" content={PRIVACY_SEO.ogTitle} />
+        <meta property="og:description" content={PRIVACY_SEO.ogDescription} />
+        <meta property="og:url" content={PRIVACY_SEO.canonical} />
+        <meta property="og:image" content={PRIVACY_SEO.ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={PRIVACY_SEO.ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={PRIVACY_SEO.ogTitle} />
+        <meta name="twitter:description" content={PRIVACY_SEO.ogDescription} />
+        <meta name="twitter:image" content={PRIVACY_SEO.ogImage} />
       </Helmet>
-      <main className="pt-32 pb-24 px-4 sm:px-6 md:px-12 bg-brand-offwhite min-h-screen">
-      <div className="max-w-4xl mx-auto">
-        
-        {/* Breadcrumb / Back Navigation */}
-        <FadeIn className="mb-8">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-sm font-medium text-brand-olive-dark/70 hover:text-brand-pink-dark transition-colors"
-          >
-            &larr; Voltar para a página inicial
-          </Link>
-        </FadeIn>
+      <main id="conteudo-principal" className="pt-32 pb-24 px-4 sm:px-6 md:px-12 bg-brand-offwhite min-h-screen">
+        <div className="max-w-4xl mx-auto">
 
-        {/* Header */}
-        <FadeIn delay={0.1} className="mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light/20 border border-brand-pink-light/30 text-brand-pink-dark text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4">
-            Termos & Condições
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-brand-brown mb-5 leading-tight">
-            Política de Privacidade <br className="hidden sm:block" /> e Sigilo Profissional
-          </h1>
-          <p className="text-base sm:text-lg text-brand-olive-dark/80 font-light max-w-2xl leading-relaxed">
-            Esta política descreve como Patrícia Gavazza (CRP 05/40905) trata, protege e resguarda os seus dados e as informações abordadas em seu espaço de escuta clínica.
-          </p>
-        </FadeIn>
+          {/* Breadcrumb / Back Navigation */}
+          <FadeIn className="mb-8">
+            <Link
+              to="/"
+              className="inline-flex items-center text-sm font-medium text-brand-olive-dark/80 hover:text-brand-pink-accessible transition-colors"
+            >
+              &larr; Voltar para a página inicial
+            </Link>
+          </FadeIn>
 
-        {/* Content Modules */}
-        <div className="space-y-6 sm:space-y-8">
-          {policies.map((policy, idx) => {
-            const Icon = policy.icon;
-            return (
-              <FadeIn key={idx} delay={0.15 + (idx * 0.05)}>
-                <div className="bg-white p-6 sm:p-8 rounded-2xl border border-brand-lavender/40 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
-                    <div className="w-12 h-12 rounded-xl bg-brand-beige/50 flex-shrink-0 flex items-center justify-center text-brand-brown">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-serif text-brand-brown mb-3">
-                        {policy.title}
-                      </h2>
-                      <p className="text-brand-olive-dark/85 leading-relaxed text-sm sm:text-base font-light">
-                        {policy.content}
-                      </p>
+          {/* Header */}
+          <FadeIn delay={0.1} className="mb-12 md:mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light/20 border border-brand-pink-light/30 text-brand-pink-accessible text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4">
+              Termos &amp; Condições
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-brand-brown mb-5 leading-tight">
+              Política de Privacidade <br className="hidden sm:block" /> e Sigilo Profissional
+            </h1>
+            <p className="text-base sm:text-lg text-brand-olive-dark/80 font-light max-w-2xl leading-relaxed">
+              Esta política descreve como Patrícia Gavazza (CRP 05/40905) trata, protege e resguarda os seus dados e as informações abordadas em seu espaço de escuta clínica.
+            </p>
+          </FadeIn>
+
+          {/* Content Modules */}
+          <div className="space-y-6 sm:space-y-8">
+            {policies.map((policy, idx) => {
+              const Icon = policy.icon;
+              return (
+                <FadeIn key={idx} delay={0.15 + (idx * 0.05)}>
+                  <div className="bg-white p-6 sm:p-8 rounded-2xl border border-brand-lavender/40 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                      <div className="w-12 h-12 rounded-xl bg-brand-beige/50 flex-shrink-0 flex items-center justify-center text-brand-brown" aria-hidden="true">
+                        <Icon className="w-6 h-6" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-serif text-brand-brown mb-3">
+                          {policy.title}
+                        </h2>
+                        <p className="text-brand-olive-dark/85 leading-relaxed text-sm sm:text-base font-light">
+                          {policy.content}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </FadeIn>
-            );
-          })}
+                </FadeIn>
+              );
+            })}
+          </div>
+
+          {/* Contact/Conclusion */}
+          <FadeIn delay={0.4} className="mt-12 sm:mt-16 p-8 rounded-3xl bg-brand-beige border border-brand-lavender/30 text-center">
+            <h2 className="text-xl sm:text-2xl font-serif text-brand-brown mb-3">
+              Dúvidas sobre o tratamento de seus dados?
+            </h2>
+            <p className="text-brand-olive-dark/80 text-sm sm:text-base mb-6 max-w-lg mx-auto">
+              Sinta-se à vontade para entrar em contato. A transparência é parte fundamental da construção do vínculo e do espaço terapêutico.
+            </p>
+            <a
+              href="https://wa.me/5521997089664?text=Ol%C3%A1%20Patr%C3%ADcia%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20pol%C3%ADtica%20de%20privacidade."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('privacy_page')}
+              className="inline-flex items-center justify-center px-6 py-3 bg-brand-olive-dark text-white rounded-md font-medium text-sm hover:bg-brand-pink-accessible transition-colors shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink-accessible focus-visible:ring-offset-2"
+            >
+              Falar pelo WhatsApp
+            </a>
+          </FadeIn>
+
+          {/* Update timestamp */}
+          <FadeIn delay={0.5} className="mt-8 text-center">
+            <p className="text-xs text-brand-olive-dark/75">
+              Última atualização: Agosto de {new Date().getFullYear()}
+            </p>
+          </FadeIn>
+
         </div>
-
-        {/* Contact/Conclusion */}
-        <FadeIn delay={0.4} className="mt-12 sm:mt-16 p-8 rounded-3xl bg-brand-beige border border-brand-lavender/30 text-center">
-          <h3 className="text-xl sm:text-2xl font-serif text-brand-brown mb-3">
-            Dúvidas sobre o tratamento de seus dados?
-          </h3>
-          <p className="text-brand-olive-dark/80 text-sm sm:text-base mb-6 max-w-lg mx-auto">
-            Sinta-se à vontade para entrar em contato. A transparência é parte fundamental da construção do vínculo e do espaço terapêutico.
-          </p>
-          <a 
-            href="https://wa.me/5521997089664?text=Ol%C3%A1%20Patr%C3%ADcia%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20pol%C3%ADtica%20de%20privacidade." 
-            target="_blank" 
-            rel="noreferrer"
-            className="inline-flex items-center justify-center px-6 py-3 bg-brand-olive-dark text-white rounded-md font-medium text-sm hover:bg-brand-pink-dark transition-colors shadow-lg"
-          >
-            Falar pelo WhatsApp
-          </a>
-        </FadeIn>
-        
-        {/* Update timestamp */}
-        <FadeIn delay={0.5} className="mt-8 text-center">
-          <p className="text-xs text-brand-olive-dark/50">
-            Última atualização: Agosto de {new Date().getFullYear()}
-          </p>
-        </FadeIn>
-
-      </div>
-    </main>
+      </main>
     </>
   );
 };

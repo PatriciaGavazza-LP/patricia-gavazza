@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import React, { ReactNode, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 interface FadeInProps {
   children: ReactNode;
@@ -40,6 +41,7 @@ export const Button = ({
   className = '',
   type,
   target,
+  ctaLocation = 'button',
 }: {
   children: ReactNode;
   href?: string;
@@ -47,30 +49,15 @@ export const Button = ({
   className?: string;
   type?: 'button' | 'submit' | 'reset';
   target?: string;
+  ctaLocation?: string;
 }) => {
   const baseStyle =
-    "inline-flex items-center justify-center px-8 py-4 bg-brand-olive-dark text-white rounded-md font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-brand-pink-dark hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-pink-light focus:ring-offset-2 focus:ring-offset-brand-offwhite cursor-pointer";
+    "inline-flex items-center justify-center px-8 py-4 bg-brand-olive-dark text-white rounded-md font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-brand-pink-accessible hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink-accessible focus-visible:ring-offset-2 focus-visible:ring-offset-brand-offwhite cursor-pointer";
 
-  const trackClick = () => {
-    // Se for um link do WhatsApp, dispara evento de conversão
-    if (href && href.includes('wa.me') && typeof window !== 'undefined' && (window as any).gtag) {
-      const conversionId = import.meta.env.VITE_GOOGLE_ADS_CONVERSION_ID;
-      
-      // GA4 event
-      (window as any).gtag('event', 'generate_lead', {
-        event_category: 'engagement',
-        event_label: 'whatsapp_click',
-        value: 1
-      });
-
-      // Google Ads Conversion tracking (if configured)
-      if (conversionId) {
-        (window as any).gtag('event', 'conversion', {
-          'send_to': conversionId
-        });
-      }
+  const handleClick = () => {
+    if (href && href.includes('wa.me')) {
+      trackWhatsAppClick(ctaLocation);
     }
-    
     if (onClick) onClick();
   };
 
@@ -80,7 +67,7 @@ export const Button = ({
         href={href}
         target={target}
         rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-        onClick={trackClick}
+        onClick={handleClick}
         className={`${baseStyle} ${className}`}
       >
         {children}
@@ -89,25 +76,20 @@ export const Button = ({
   }
 
   return (
-    <button type={type} onClick={trackClick} className={`${baseStyle} ${className}`}>
+    <button type={type} onClick={handleClick} className={`${baseStyle} ${className}`}>
       {children}
     </button>
   );
 };
-
 
 export const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 400);
     };
-    window.addEventListener("scroll", toggleVisibility);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -117,15 +99,18 @@ export const BackToTop = () => {
 
   return (
     <motion.button
+      type="button"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 p-3.5 rounded-full bg-brand-olive-dark text-white shadow-xl hover:bg-brand-pink-dark transition-all z-50 ${
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
+      className={`fixed bottom-6 right-6 p-3.5 rounded-full bg-brand-olive-dark text-white shadow-xl hover:bg-brand-pink-accessible transition-all z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink-light ${
         !isVisible ? 'pointer-events-none' : 'cursor-pointer'
       }`}
       aria-label="Voltar ao topo"
     >
-      <ArrowUp size={20} />
+      <ArrowUp size={20} aria-hidden="true" />
     </motion.button>
   );
 };

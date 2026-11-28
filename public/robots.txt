@@ -1,10 +1,10 @@
-# Robots.txt - Patrícia Gavazza (Psicóloga Clínica)
+# Robots.txt - Patrícia Gavazza (Psicóloga Clínica - CRP 05/40905)
 # https://www.patriciagavazzapsicologa.com.br/
 
 User-agent: *
 Allow: /
 
-# Permitir indexação e motores de busca e inteligência artificial (AEO / GEO / AIO)
+# Motores de busca tradicionais
 User-agent: Googlebot
 Allow: /
 
@@ -14,13 +14,20 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# Bots de Inteligência Artificial e Pesquisa Agêntica (AEO / GEO / AIO)
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
